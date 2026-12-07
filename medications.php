@@ -512,7 +512,8 @@ include __DIR__ . '/includes/header.php';
             </div>
         </main>
     </div>
-    <?php include __DIR__ . '/includes/footer.php'; ?>
+       <?php include __DIR__ . '/assistant_widget.php'; 
+     include __DIR__ . '/includes/footer.php'; ?>
     <script>
         function toggleEdit(id) {
             const form = document.getElementById('edit-' + id);
