@@ -375,8 +375,8 @@ if ($account_type === 'patient') {
             </div>
         </main>
     </div>
-    <?php include __DIR__ . '/includes/footer.php'; ?>
-
+       <?php include __DIR__ . '/assistant_widget.php'; 
+     include __DIR__ . '/includes/footer.php'; ?>
     <script>
         function toggleEditForm() {
             const formSection = document.getElementById('editFormSection');
