@@ -140,6 +140,8 @@ foreach ($by_day as $rows) {
     }
 }
 $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒'];
+// نص حالة الجرعة
+$lbl = ['taken' => 'تم تناوله', 'missed' => 'لم يتم', 'noresp' => 'تم تجاهل التنبيه', 'pending' => 'بانتظار الموعد'];
 ?>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -238,6 +240,19 @@ $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒
         .dose-circle.pending { background: #eceff0; color: #667; }
         .dose-time { font-size: 13px; color: var(--text-muted, #667); }
 
+        /* ليبل حالة الجرعة */
+        .dose-label {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .dose-label.taken   { background: #e3f6e3; color: #1e9e2f; }
+        .dose-label.missed  { background: #fdebd3; color: #e08a00; }
+        .dose-label.noresp  { background: #fde4e2; color: #d93025; }
+        .dose-label.pending { background: #eceff0; color: #667; }
+
         /* جدول الأسبوع */
         .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
         .week-col { display: flex; flex-direction: column; gap: 8px; }
@@ -320,7 +335,8 @@ $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒
                                         <div class="doses-row">
                                         <?php foreach ($med['doses'] as $d): ?>
                                             <div class="dose-item">
-                                                <div class="dose-circle <?= h($d['state']) ?>" data-key="<?= h($d['key']) ?>"><?= $sym[$d['state']] ?></div>
+                                                <div class="dose-circle <?= h($d['state']) ?>" data-key="<?= h($d['key']) ?>"><?= $sym[$d['state']] ?? '' ?></div>
+                                                <div class="dose-label <?= h($d['state']) ?>" data-label-key="<?= h($d['key']) ?>"><?= h($lbl[$d['state']] ?? '') ?></div>
                                                 <div class="dose-time"><?= h(fmt12($d['dosage_time'])) ?></div>
                                             </div>
                                         <?php endforeach; ?>
@@ -348,7 +364,8 @@ $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒
                                         <div class="week-cell <?= h($r['state']) ?>"
                                              data-key="<?= h($r['key']) ?>"
                                              data-time="<?= h(date('h:i', strtotime($r['dosage_time']))) ?>"
-                                             title="<?= h($r['medication_name'] . ' - ' . fmt12($r['dosage_time'])) ?>">
+                                             data-name="<?= h($r['medication_name'] . ' - ' . fmt12($r['dosage_time'])) ?>"
+                                             title="<?= h($r['medication_name'] . ' - ' . fmt12($r['dosage_time']) . ' - ' . ($lbl[$r['state']] ?? '')) ?>">
                                             <?= $r['state'] === 'pending' ? '🕒 ' : '' ?><?= h(date('h:i', strtotime($r['dosage_time']))) ?>
                                         </div>
                                     <?php endforeach; ?>
@@ -359,9 +376,9 @@ $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒
                     </div>
 
                     <div class="legend">
-                        <span class="l-taken">تم أخذها</span>
-                        <span class="l-missed">لم تؤخذ</span>
-                        <span class="l-noresp">لم يرد</span>
+                        <span class="l-taken">تم تناوله</span>
+                        <span class="l-missed">لم يتم</span>
+                        <span class="l-noresp">تم تجاهل التنبيه</span>
                     </div>
                 </div>
             </section>
@@ -382,6 +399,7 @@ $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒
 
         // ===== التحديث التلقائي كل 30 ثانية =====
         var SYM = { taken: '✓', missed: '✕', noresp: '!', pending: '🕒' };
+        var LBL = { taken: 'تم تناوله', missed: 'لم يتم', noresp: 'تم تجاهل التنبيه', pending: 'بانتظار الموعد' };
 
         function applyStates(states) {
             document.querySelectorAll('[data-key]').forEach(function (el) {
@@ -392,7 +410,14 @@ $sym = ['taken' => '✓', 'missed' => '✕', 'noresp' => '!', 'pending' => '🕒
                 } else {
                     el.className = 'week-cell ' + s;
                     el.textContent = (s === 'pending' ? '🕒 ' : '') + el.dataset.time;
+                    if (el.dataset.name) el.title = el.dataset.name + ' - ' + LBL[s];
                 }
+            });
+            // تحديث ليبل الحالة
+            document.querySelectorAll('[data-label-key]').forEach(function (el) {
+                var s = states[el.dataset.labelKey] || 'pending';
+                el.className = 'dose-label ' + s;
+                el.textContent = LBL[s];
             });
             // تحديث عدّاد «x من y» لكل دواء
             document.querySelectorAll('.meds-table tbody tr').forEach(function (tr) {
