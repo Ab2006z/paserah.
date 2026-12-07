@@ -236,6 +236,8 @@ function renderCard($title, $icon, $cls, $items, $emptyText) { ?>
 </style>
 
 <div id="dose-popups"></div>
+    <?php include __DIR__ . '/assistant_widget.php'; 
+     include __DIR__ . '/includes/footer.php'; ?>
 <script>
 (function () {
     var doses = <?= json_encode($pendingDoses, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
