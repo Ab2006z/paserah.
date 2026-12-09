@@ -1,6 +1,5 @@
-<?php 
-require_once __DIR__. '/db.php';
-include __DIR__ . '/includes/header.php';
+<?php
+require_once __DIR__ . '/db.php';
 ?>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -58,8 +57,48 @@ footer { background:var(--primary-color); color:var(--white); text-align:center;
     .about-box,.info-card { padding:22px; }
 }
 </style>
+
+<style>
+/* ===== حماية الشكل في كل الأجهزة ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, video, iframe, svg, canvas, table, input, select, textarea, button {
+  max-width: 100%;
+}
+img, video { height: auto; }
+
+h1, h2, h3, h4, p, a, li, td, th, span, div {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+input, select, textarea { font-size: 16px; font-family: inherit; }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+
+@media (max-width: 650px) {
+  [class*="grid"], [class*="cards"], [class*="row"] {
+    grid-template-columns: 1fr !important;
+  }
+  [class*="row"], .flex-row {
+    flex-wrap: wrap;
+  }
+  .container, main { width: 94% !important; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 22px; }
+}
+</style>
+
 </head>
 <body>
+<?php include __DIR__ . '/includes/header.php'; ?>
 <main>
 <section class="about-hero">
     <h1>عن بصيرة</h1>
@@ -121,7 +160,7 @@ footer { background:var(--primary-color); color:var(--white); text-align:center;
         <div class="feature-card"><h3>متابعة الأدوية</h3><p>إتاحة متابعة أدوية المريض وجرعاته من خلال التابع.</p></div>
     </div>
 </section>
-</main></div>
-<?php include __DIR__ . '/includes/footer.php';?>
+</main>
+<?php include __DIR__ . '/includes/footer.php'; ?>
 </body>
 </html>
