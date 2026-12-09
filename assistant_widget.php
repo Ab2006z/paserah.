@@ -4,9 +4,12 @@ $__assistantUrl = $__base . '/assistant.php';
 $__ttsUrl = $__base . '/tts.php';
 ?>
 <style>/* ===== زر المساعد: دائري 104×104 شبه شفاف (مناسب لكبار السن) ===== */
+#astBtn, #astPanel, #astPanel *{
+  box-sizing:border-box;
+}
 #astBtn{
   position:fixed;
-  bottom:20px;
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px));
   left:20px;
   z-index:9998;
   width:104px;
@@ -14,7 +17,6 @@ $__ttsUrl = $__base . '/tts.php';
   min-width:0;
   padding:0;
   margin:0;
-  box-sizing:border-box;
   border-radius:50%;
   border:3px solid #008080;
   background:rgba(0,128,128,.18);
@@ -59,27 +61,32 @@ $__ttsUrl = $__base . '/tts.php';
   animation:astP 1s infinite;
 }
 @keyframes astP{50%{transform:scale(1.08)}}
-#astPanel{position:fixed;
-bottom:140px;   /* الزر ينتهي عند 124px، فيبقى فراغ 16px */
-left:20px;
-z-index:9998;
-width:min(94vw,440px); 
-max-height:calc(100vh - 140px);
-overflow-y:auto;
-background:#fff;
-border-radius:22px;
-padding:20px;
-box-shadow:0 10px 30px rgba(0,0,0,.28);
-display:none;
-direction:rtl;
-text-align:right;
-font-family:'Tajawal',Tahoma,Arial,sans-serif}
+
+#astPanel{
+  position:fixed;
+  bottom:calc(140px + env(safe-area-inset-bottom, 0px));   /* الزر ينتهي عند 124px، فيبقى فراغ 16px */
+  left:20px;
+  z-index:9998;
+  width:min(94vw,440px);
+  max-height:calc(100vh - 160px);
+  max-height:calc(100dvh - 160px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:#fff;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  display:none;
+  direction:rtl;
+  text-align:right;
+  font-family:'Tajawal',Tahoma,Arial,sans-serif;
+}
 #astPanel.show{display:block}
 #astHead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px;color:#006666;margin-bottom:10px}
-#astClose{border:0;background:#f1f1f1;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;color:#444}
+#astClose{border:0;background:#f1f1f1;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;color:#444;flex-shrink:0}
 #astState{font-size:18px;font-weight:700;color:#444;min-height:26px;margin-bottom:10px}
-#astYou{font-size:20px;color:#1f2d2c;background:#f4f7f7;border-radius:14px;padding:12px 14px;margin-bottom:10px;min-height:24px}
-#astAns{font-size:26px;line-height:1.9;font-weight:600;color:#111;background:#e6f6f6;border:2px solid #b9e0e0;border-radius:16px;padding:14px;min-height:40px}
+#astYou{font-size:20px;color:#1f2d2c;background:#f4f7f7;border-radius:14px;padding:12px 14px;margin-bottom:10px;min-height:24px;overflow-wrap:anywhere}
+#astAns{font-size:26px;line-height:1.9;font-weight:600;color:#111;background:#e6f6f6;border:2px solid #b9e0e0;border-radius:16px;padding:14px;min-height:40px;overflow-wrap:anywhere}
 #astAns b{color:#006666;background:#fff6c9;border-radius:6px;padding:0 4px}
 #astAns small{display:block;font-size:13px;color:#9a6700;margin-top:6px;font-weight:400}
 #astRepeat{display:none;width:100%;margin-top:10px;padding:14px;border:2px solid #008080;border-radius:14px;background:#fff;color:#008080;font-family:inherit;font-size:22px;font-weight:800;cursor:pointer}
@@ -91,8 +98,49 @@ font-family:'Tajawal',Tahoma,Arial,sans-serif}
 #astSlow{flex:1;padding:12px;border:2px solid #ccc;border-radius:12px;background:#fff;color:#333;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
 #astSlow.on{border-color:#008080;background:#e6f6f6;color:#006666}
 #astForm{display:flex;gap:8px;margin-top:12px}
-#astText{flex:1;padding:12px;border:1px solid #ccc;border-radius:12px;font-family:inherit;font-size:18px}
-#astSend{border:0;border-radius:12px;padding:12px 18px;background:#008080;color:#fff;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
+#astText{flex:1;min-width:0;padding:12px;border:1px solid #ccc;border-radius:12px;font-family:inherit;font-size:18px}
+#astSend{border:0;border-radius:12px;padding:12px 18px;background:#008080;color:#fff;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0}
+
+/* ===== جوال (أقل من 600px) ===== */
+@media (max-width:600px){
+  #astBtn{
+    width:84px;
+    height:84px;
+    left:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  #astBtnIc{font-size:40px}
+  #astPanel{
+    left:3vw;
+    right:3vw;
+    width:auto;
+    bottom:calc(110px + env(safe-area-inset-bottom, 0px));
+    max-height:calc(100vh - 130px);
+    max-height:calc(100dvh - 130px);
+    padding:16px;
+    border-radius:18px;
+  }
+  #astHead{font-size:19px}
+  #astState{font-size:16px}
+  #astYou{font-size:17px}
+  #astAns{font-size:22px;line-height:1.8}
+  #astRepeat{font-size:19px;padding:12px}
+  #astConfirm button{height:64px;font-size:24px}
+  #astSlow{font-size:16px}
+  #astText{font-size:16px}   /* 16px يمنع الآيفون من تكبير الصفحة عند الضغط */
+  #astSend{padding:12px 14px;font-size:16px}
+}
+
+/* ===== جوال بوضع أفقي (الارتفاع قليل) ===== */
+@media (max-height:480px){
+  #astBtn{width:68px;height:68px}
+  #astBtnIc{font-size:32px}
+  #astPanel{
+    bottom:calc(92px + env(safe-area-inset-bottom, 0px));
+    max-height:calc(100vh - 106px);
+    max-height:calc(100dvh - 106px);
+  }
+}
 </style>
 
 <button id="astBtn" type="button" aria-label="المساعد الصوتي"><span id="astBtnIc">🎤</span><span id="astBtnTx">اضغط وتكلم</span></button>
